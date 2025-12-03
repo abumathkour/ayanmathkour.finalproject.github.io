@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Register - Green Care</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  /* KEEP YOUR STYLES AS-IS */
+  body {
+    background-color: #c0c0c0;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.05rem;
+  }
+
+  nav a:hover {
+    color: #c0ffc0;
+  }
+
+  .container {
+    max-width: 500px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: rgba(128, 213, 149, 0.3);
+    border-radius: 12px;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  label {
+    display: block;
+    margin-top: 10px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    margin-top: 5px;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background-color: #66b879;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #2d7a3e;
+  }
+
+  #registerMessage {
+    margin-top: 10px;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .user-section {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="book.html">Book</a>
+  <a href="register.html">Register</a>
+  <a href="login.html">Login</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+  <h1>Register</h1>
+  <form id="registerForm">
+    <label for="userType">I am a</label>
+    <select id="userType" required>
+      <option value="">-- Select User Type --</option>
+      <option value="customer">Customer</option>
+      <option value="contractor">Contractor</option>
+    </select>
+
+    <!-- Customer Section -->
+    <div id="customerSection" class="user-section">
+      <label for="custName">Full Name</label>
+      <input type="text" id="custName" />
+
+      <label for="custAge">Age</label>
+      <input type="number" id="custAge" min="1" />
+
+      <label for="custEmail">Email</label>
+      <input type="email" id="custEmail" />
+
+      <label for="custPassword">Password</label>
+      <input type="password" id="custPassword" />
+
+      <label for="custPhone">Phone</label>
+      <input type="tel" id="custPhone" />
+
+      <label for="custAddress">Street Address</label>
+      <input type="text" id="custAddress" />
+
+      <label for="custCity">City</label>
+      <input type="text" id="custCity" />
+
+      <label for="custState">State</label>
+      <input type="text" id="custState" />
+
+      <label for="custZip">ZIP Code</label>
+      <input type="text" id="custZip" />
+
+      <label for="custIncome">Income Level</label>
+      <select id="custIncome" required>
+        <option value="">-- Select Income Level --</option>
+        <option value="low">Low (&lt;$30,000)</option>
+        <option value="medium">Medium ($31,000-$94,000)</option>
+        <option value="high">High (&gt;$95,000)</option>
+      </select>
+    </div>
+
+    <!-- Contractor Section -->
+    <div id="contractorSection" class="user-section">
+      <label for="contName">Full Name</label>
+      <input type="text" id="contName" />
+
+      <label for="contEmail">Email</label>
+      <input type="email" id="contEmail" />
+
+      <label for="contPassword">Password</label>
+      <input type="password" id="contPassword" />
+
+      <label for="contPhone">Phone</label>
+      <input type="tel" id="contPhone" />
+
+      <label for="contCompany">Company Name</label>
+      <input type="text" id="contCompany" />
+    </div>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <p id="registerMessage"></p>
+</div>
+
+<script>
+const userTypeSelect = document.getElementById("userType");
+const customerSection = document.getElementById("customerSection");
+const contractorSection = document.getElementById("contractorSection");
+const registerMessage = document.getElementById("registerMessage");
+
+userTypeSelect.addEventListener("change", () => {
+  const type = userTypeSelect.value;
+  customerSection.style.display = type === "customer" ? "block" : "none";
+  contractorSection.style.display = type === "contractor" ? "block" : "none";
+  registerMessage.textContent = "";
+});
+
+document.getElementById("registerForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const type = userTypeSelect.value;
+
+  if(type === "customer") {
+    const name = document.getElementById("custName").value.trim();
+    const age = parseInt(document.getElementById("custAge").value);
+    const email = document.getElementById("custEmail").value.trim().toLowerCase();
+    const password = document.getElementById("custPassword").value;
+    const phone = document.getElementById("custPhone").value.trim();
+    const address = document.getElementById("custAddress").value.trim();
+    const city = document.getElementById("custCity").value.trim();
+    const state = document.getElementById("custState").value.trim();
+    const zip = document.getElementById("custZip").value.trim();
+    const income = document.getElementById("custIncome").value;
+
+    if(!name || !age || !email || !password || !income) {
+      registerMessage.style.color = "#ffb3b3";
+      registerMessage.textContent = "Please fill in all required fields.";
+      return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    if(users.some(u => u.email.toLowerCase() === email)) {
+      registerMessage.style.color = "#ffb3b3";
+      registerMessage.textContent = "Email already registered.";
+      return;
+    }
+
+    users.push({ name, age, email, password, phone, address, city, state, zip, income, userType: "customer" });
+    localStorage.setItem("users", JSON.stringify(users));
+  }
+
+  if(type === "contractor") {
+    const name = document.getElementById("contName").value.trim();
+    const email = document.getElementById("contEmail").value.trim().toLowerCase();
+    const password = document.getElementById("contPassword").value;
+    const phone = document.getElementById("contPhone").value.trim();
+    const company = document.getElementById("contCompany").value.trim();
+
+    if(!name || !email || !password || !company) {
+      registerMessage.style.color = "#ffb3b3";
+      registerMessage.textContent = "Please fill in all required fields.";
+      return;
+    }
+
+    let contractors = JSON.parse(localStorage.getItem("contractors")) || [];
+    if(contractors.some(c => c.email.toLowerCase() === email)) {
+      registerMessage.style.color = "#ffb3b3";
+      registerMessage.textContent = "Email already registered.";
+      return;
+    }
+
+    contractors.push({ name, email, password, phone, company, userType: "contractor" });
+    localStorage.setItem("contractors", JSON.stringify(contractors));
+  }
+
+  registerMessage.style.color = "#b3ffb3";
+  registerMessage.textContent = "✅ Registration successful! Redirecting to login...";
+  setTimeout(() => { window.location.href = "login.html"; }, 1500);
+});
+</script>
+
+</body>
+</html>
